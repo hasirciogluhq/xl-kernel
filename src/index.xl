@@ -1,0 +1,14 @@
+// The Windows kernel for drivers in xlang.
+
+/// Prints to the kernel debugger.
+/// See https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-dbgprintex
+@library("ntoskrnl.exe") declare fn DbgPrintEx(component: u32, level: u32, format: *u8) -> u32
+
+/// The component and level that are shown without a filter (DPFLTR_IHVDRIVER_ID, DPFLTR_ERROR_LEVEL).
+const COMPONENT: u32 = 77
+const LEVEL: u32 = 0
+
+/// Prints "hello world" to the kernel debugger.
+export fn helloWorld() {
+    DbgPrintEx(COMPONENT, LEVEL, "hello world\n\0".ptr)
+}

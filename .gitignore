@@ -1,0 +1,6 @@
+.xlang/
+xlang.local.toml
+*.sys
+*.pdb
+*.obj
+.DS_Store

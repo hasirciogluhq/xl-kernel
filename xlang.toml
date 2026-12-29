@@ -1,0 +1,6 @@
+[package]
+name = "github.com/hasirciogluhq/xl-kernel"
+description = "The functions and types of the Windows kernel for drivers written in xlang"
+root = "src"
+
+[dependencies]
