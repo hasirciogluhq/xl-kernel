@@ -1,39 +1,30 @@
 # xl-kernel
 
-What a Windows kernel driver written in xlang needs, in one package.
+A library of kernel utilities for xlang. It holds what a Windows kernel driver needs, so that writing one takes less time.
 
-The goal is to give xlang drivers every function of `ntoskrnl.exe` and of the other kernel modules (`hal.dll`,
-`fltmgr.sys` and so on), with the types and constants they use, so that a driver author does not declare them by hand
-and gets to the driver itself sooner.
+The goal is to give xlang drivers every function of `ntoskrnl.exe` and of the other kernel modules, with the types and
+constants they use, and without extra function call overhead. A driver can still bring functions of its own, or find them
+through an export table or with a pattern search.
 
-A driver is not limited to what the package has. It can declare functions of its own, or find them at run time through
-the export table of a module or with a pattern search.
+It is for Windows only for now. Other systems may follow.
 
 ## Status
 
-The project has just started. The package has one function, `helloWorld`, which prints a line to the kernel debugger.
-The rest is planned:
+The project has just started: the package has one function, `helloWorld`, which returns a text. The kernel functions
+come next.
 
-- the functions of `ntoskrnl.exe`, then those of the other kernel modules
-- the structures, constants and status codes they use
-- helpers to find a function by export name or by pattern
-
-## Example
+## Use
 
 ```
 from "github.com/hasirciogluhq/xl-kernel" import helloWorld
 
-@entry fn driverEntry(driver: *void, registryPath: *void) -> i32 {
-    helloWorld()
-    return 0
-}
+local text = helloWorld()
 ```
 
-Build it as a driver:
+## Contributing
 
-```sh
-xl build driver.xl --emit=driver --target x86_64-pc-windows-msvc -o driver.sys
-```
+Contributions are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-This driver sets no unload routine, so Windows keeps it loaded until a restart. Windows loads only signed drivers; a test
-machine takes a test signature after `bcdedit /set testsigning on` and a restart.
+## License
+
+[Apache License 2.0](LICENSE)

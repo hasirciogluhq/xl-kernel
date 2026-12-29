@@ -1,0 +1,14 @@
+name: Publish
+
+# Tells the xlang package registry about a version. release.yml starts it for a new tag. The repository must be public.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+jobs:
+  publish:
+    if: github.ref_type == 'tag'
+    uses: hasirciogluhq/xlang/.github/workflows/xl-publish.yml@main

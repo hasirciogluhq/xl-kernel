@@ -1,0 +1,34 @@
+name: release
+
+# When the checks pass, release-please keeps one release pull request open on main. Merging it makes the tag and the GitHub
+# release, and then publish.yml runs for that tag.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    uses: hasirciogluhq/xlang/.github/workflows/xl-release.yml@ci-v0
+
+  # A tag made with GITHUB_TOKEN starts no workflow by itself.
+  publish:
+    needs: release
+    if: needs.release.outputs.tag != ''
+    runs-on: ubuntu-24.04
+    steps:
+      - run: gh workflow run publish.yml --ref "$TAG"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.release.outputs.tag }}

@@ -1,0 +1,19 @@
+name: ci
+
+# Checks the package for Windows on both CPUs. release.yml calls it before a release.
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: hasirciogluhq/xlang/.github/workflows/xl-ci.yml@ci-v0
+    with:
+      runners: '["ubuntu-24.04"]'
+      run: |
+        xl check --target x86_64-pc-windows-msvc src/index.xl
+        xl check --target aarch64-pc-windows-msvc src/index.xl
